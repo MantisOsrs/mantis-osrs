@@ -1,12 +1,12 @@
 (() => {
   "use strict";
 
-  const CACHE_KEY = "mantis-wom-november-leaders-v1";
+  const CACHE_KEY = "mantis-wom-december-leaders-v1";
   const CACHE_TTL_MS = 5 * 60 * 1000;
   const RANK_LABELS = ["First", "Second", "Third", "Fourth", "Fifth"];
   const COMPETITIONS = Object.freeze({
-    ehb: 158945,
-    xp: 158946
+    ehb: 163945,
+    xp: 163946
   });
 
   const leaderboards = new Map(
