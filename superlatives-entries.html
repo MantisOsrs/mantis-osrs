@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07100b">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <link rel="icon" href="images/mantis-head-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/site-nav-v71331.css">
+  <link rel="stylesheet" href="assets/superlatives-v1.css">
+  <link rel="stylesheet" href="assets/superlatives-entries-v1.css">
+  <title>Superlatives Entries | Mantis OSRS</title>
+</head>
+<body class="site-nav-v71331 superlatives-page entries-page">
+  <header class="wrap v160-nav-shell" aria-label="Site navigation">
+    <a class="home-brand-final v160-brand" href="index.html" aria-label="Mantis OSRS home">
+      <span class="home-brand-icon v160-brand-icon" aria-hidden="true">
+        <img src="images/mantis-head-mark.svg" alt="">
+      </span>
+      <span class="home-brand-wordmark v160-brand-wordmark"><span class="mantis-word">Mantis</span><span class="osrs-word">OSRS</span></span>
+    </a>
+
+    <nav class="site-links v160-nav-links" aria-label="Clan links">
+      <a href="about.html">Meet the Team</a>
+      <a href="https://discord.gg/YaPqtQWQ7N" target="_blank" rel="noopener noreferrer">Discord</a>
+      <a href="https://wiseoldman.net/groups/3875" target="_blank" rel="noopener noreferrer">Wise Old Man</a>
+      <a href="https://oldschool.runescape.wiki/" target="_blank" rel="noopener noreferrer">Wiki</a>
+    </nav>
+  </header>
+
+  <main class="entries-shell">
+    <section class="entries-access-panel" id="access-panel" aria-labelledby="entries-page-title">
+      <h1 id="entries-page-title">Superlatives Entries</h1>
+      <p>Enter the six-digit admin PIN to view ballots and totals.</p>
+
+      <form class="entries-access-form" id="entries-access-form">
+        <label for="admin-pin">Admin PIN</label>
+        <input id="admin-pin" name="pin" type="password" inputmode="numeric" pattern="[0-9]{6}" minlength="6" maxlength="6" autocomplete="off" required>
+        <button class="admin-button admin-button-primary" type="submit">View entries</button>
+      </form>
+      <p class="entries-status" id="access-status" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="entries-results" id="entries-results" aria-labelledby="results-title" hidden>
+      <header class="results-header">
+        <div>
+          <p class="private-label">Private results</p>
+          <h1 id="results-title">2026 Mantis Superlatives</h1>
+          <p><strong id="submission-count">0</strong> submitted ballots · <span id="loaded-time"></span></p>
+        </div>
+        <div class="results-actions">
+          <button class="admin-button" id="export-entries" type="button">Export CSV</button>
+          <button class="admin-button" id="lock-entries" type="button">Lock page</button>
+        </div>
+      </header>
+
+      <section class="totals-section" aria-labelledby="totals-title">
+        <div class="results-section-heading">
+          <h2 id="totals-title">Vote totals</h2>
+          <p>Capitalization and extra spaces are combined when totals are counted.</p>
+        </div>
+        <div class="totals-grid" id="totals-grid"></div>
+      </section>
+
+      <section class="raw-entries-section" aria-labelledby="raw-entries-title">
+        <div class="results-section-heading entries-table-heading">
+          <div>
+            <h2 id="raw-entries-title">Individual entries</h2>
+            <p>Newest submissions appear first.</p>
+          </div>
+          <label class="entry-filter-label" for="entry-filter">
+            Search entries
+            <input id="entry-filter" type="search" placeholder="Search any name">
+          </label>
+        </div>
+        <div class="entries-table-wrap">
+          <table class="entries-table">
+            <thead>
+              <tr>
+                <th>Submitted</th>
+                <th>Voter</th>
+                <th>Best Overall</th>
+                <th>Best Staff</th>
+                <th>Best Newcomer</th>
+                <th>Most Helpful</th>
+                <th>Most Improved</th>
+                <th>Best PvMer</th>
+                <th>Most Active</th>
+                <th>Biggest Yapper</th>
+                <th>Biggest Spoon</th>
+                <th>Update of the Year</th>
+              </tr>
+            </thead>
+            <tbody id="entries-table-body"></tbody>
+          </table>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <footer class="page-footer">
+    <span>Mantis OSRS</span>
+    <nav aria-label="Footer links">
+      <a href="index.html">Home</a>
+      <a href="about.html">Meet the Team</a>
+      <a href="https://discord.gg/YaPqtQWQ7N" target="_blank" rel="noopener noreferrer">Discord</a>
+    </nav>
+  </footer>
+
+  <script src="assets/superlatives-entries-v1.js"></script>
+</body>
+</html>

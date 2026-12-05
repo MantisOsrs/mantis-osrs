@@ -6736,16 +6736,16 @@ body.v160-home .home-monthly-awards-v71333 .home-section-head-v630 .home-monthly
 body.v160-home .home-monthly-archive-link {
   position: static;
   width: max-content;
-  min-height: 28px;
-  margin: 8px auto 0;
-  padding: 6px 13px;
+  min-height: 36px;
+  margin: 0 auto;
+  padding: 9px 18px;
   display: flex;
   align-items: center;
   justify-content: center;
   border: 1px solid rgba(194, 173, 112, .34);
   color: #dcd6bc;
   background: rgba(9, 14, 10, .72);
-  font: 700 .65rem/1 Arial, Helvetica, sans-serif;
+  font: 800 .73rem/1 Arial, Helvetica, sans-serif;
   letter-spacing: .075em;
   text-transform: uppercase;
   text-decoration: none;
@@ -6913,6 +6913,97 @@ body.v160-home .home-previous-winner > .home-previous-winner-score {
   white-space: nowrap;
 }
 
+/* Current monthly scoreboard with the prior winners framing it, matching the archive. */
+body.v160-home .home-monthly-awards-v71333 {
+  width: min(1049px, calc(100vw - 16px));
+  margin-left: 50%;
+  transform: translateX(-50%);
+}
+
+body.v160-home .home-monthly-stage {
+  display: grid;
+  grid-template-columns: minmax(132px, 156px) minmax(0, 1fr) minmax(132px, 156px);
+  align-items: center;
+  gap: clamp(14px, 2vw, 22px);
+}
+
+body.v160-home .home-monthly-stage .home-monthly-center {
+  grid-column: 2;
+  grid-row: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+body.v160-home .home-monthly-stage .home-monthly-awards-card {
+  width: 100%;
+}
+
+body.v160-home .home-monthly-stage > .home-previous-winner:first-child {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+body.v160-home .home-monthly-stage > .home-previous-winner:last-child {
+  grid-column: 3;
+  grid-row: 1;
+}
+
+body.v160-home .home-monthly-stage .home-previous-winner-frame {
+  width: min(156px, calc(100% - 8px));
+}
+
+body.v160-home .home-monthly-stage .home-monthly-category {
+  padding-inline: 12px;
+}
+
+body.v160-home .home-monthly-stage .home-monthly-standings li {
+  grid-template-columns: 30px minmax(0, 1fr) auto;
+  gap: 7px;
+  font-size: .76rem;
+}
+
+body.v160-home .home-monthly-stage .home-monthly-value-slot {
+  min-width: 72px;
+  font-size: .65rem;
+}
+
+@media (max-width: 860px) {
+  body.v160-home .home-monthly-stage {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: 14px 10px;
+  }
+
+  body.v160-home .home-monthly-stage .home-monthly-center {
+    grid-column: 1 / -1;
+    grid-row: 1;
+  }
+
+  body.v160-home .home-monthly-stage > .home-previous-winner:first-child,
+  body.v160-home .home-monthly-stage > .home-previous-winner:last-child {
+    grid-column: auto;
+    grid-row: 2;
+  }
+
+  body.v160-home .home-monthly-stage .home-monthly-category {
+    padding-inline: 14px;
+  }
+
+  body.v160-home .home-monthly-stage .home-monthly-standings li {
+    grid-template-columns: 32px minmax(0, 1fr) auto;
+    gap: 8px;
+    font-size: .80rem;
+  }
+
+  body.v160-home .home-monthly-stage .home-monthly-value-slot {
+    min-width: 80px;
+    font-size: inherit;
+  }
+}
+
 @media (min-width: 701px) {
   body.v160-home .home-previous-winners-label {
     position: absolute;
@@ -6958,10 +7049,10 @@ body.v160-home .home-previous-winner > .home-previous-winner-score {
   }
 }
 
-/* Compact full-width Point Rush roster above the event archive. */
+/* Compact full-width Point Rush roster below the event archive. */
 body.v160-home .home-point-rush-strip {
   width: 100%;
-  margin: 8px auto 30px;
+  margin: 34px auto 30px;
   padding-top: 0;
 }
 
@@ -6969,10 +7060,6 @@ body.v160-home .home-point-rush-strip::before,
 body.v160-home .home-point-rush-strip::after {
   content: none !important;
   display: none !important;
-}
-
-body.v160-home .home-point-rush-strip + .home-archive-v630 {
-  margin-top: 0;
 }
 
 body.v160-home .home-point-rush-strip-heading {
@@ -7058,5 +7145,95 @@ body.v160-home .home-point-rush-trophy {
 
   body.v160-home .home-point-rush-list li {
     font-size: .75rem;
+  }
+}
+
+/* Quiet, consistent section titles for the monthly feature and event archive. */
+body.v160-home #monthly-competition-heading,
+body.v160-home #event-archive-heading {
+  width: auto !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  gap: 13px;
+  color: #ece5cf !important;
+  font-family: "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif !important;
+  font-size: clamp(1.28rem, 2.7vw, 1.48rem) !important;
+  font-weight: 600 !important;
+  line-height: 1.06 !important;
+  letter-spacing: -.008em !important;
+  text-align: center;
+  text-transform: none !important;
+  text-shadow: 0 1px 7px rgba(0, 0, 0, .38) !important;
+  white-space: nowrap;
+}
+
+body.v160-home #monthly-competition-heading > span,
+body.v160-home #event-archive-heading > span {
+  font: inherit !important;
+  color: inherit !important;
+  letter-spacing: inherit !important;
+  text-transform: inherit !important;
+}
+
+body.v160-home #monthly-competition-heading::before,
+body.v160-home #monthly-competition-heading::after,
+body.v160-home #event-archive-heading::before,
+body.v160-home #event-archive-heading::after {
+  content: "" !important;
+  width: clamp(42px, 9vw, 112px);
+  height: 1px;
+  display: block !important;
+  flex: 0 1 112px;
+  opacity: .34;
+}
+
+body.v160-home #monthly-competition-heading::before,
+body.v160-home #event-archive-heading::before {
+  background: linear-gradient(90deg, transparent, rgba(176, 171, 108, .72));
+}
+
+body.v160-home #monthly-competition-heading::after,
+body.v160-home #event-archive-heading::after {
+  background: linear-gradient(90deg, rgba(176, 171, 108, .72), transparent);
+}
+
+body.v160-home .home-archive-head-v630 {
+  min-height: 32px;
+  margin-bottom: 16px !important;
+  display: flex !important;
+  align-items: center;
+  justify-content: center !important;
+  text-align: center;
+}
+
+body.v160-home .home-archive-head-v630 > div {
+  width: 100%;
+}
+
+body.v160-home .home-current-v630 + .home-archive-v630 {
+  margin-top: 68px !important;
+}
+
+@media (max-width: 600px) {
+  body.v160-home #monthly-competition-heading,
+  body.v160-home #event-archive-heading {
+    gap: 9px;
+    font-size: 1.12rem !important;
+  }
+
+  body.v160-home #monthly-competition-heading::before,
+  body.v160-home #monthly-competition-heading::after,
+  body.v160-home #event-archive-heading::before,
+  body.v160-home #event-archive-heading::after {
+    width: clamp(22px, 8vw, 42px);
+    flex-basis: 42px;
+  }
+
+  body.v160-home .home-current-v630 + .home-archive-v630 {
+    margin-top: 54px !important;
   }
 }
