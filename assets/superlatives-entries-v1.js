@@ -26,12 +26,12 @@
   const resultsPanel = document.querySelector("#entries-results");
   const submissionCount = document.querySelector("#submission-count");
   const loadedTime = document.querySelector("#loaded-time");
-  const totalsGrid = document.querySelector("#totals-grid");
   const entriesBody = document.querySelector("#entries-table-body");
   const entryFilter = document.querySelector("#entry-filter");
+  const refreshButton = document.querySelector("#refresh-entries");
   const exportButton = document.querySelector("#export-entries");
-  const lockButton = document.querySelector("#lock-entries");
   let entries = [];
+  let activePin = "";
 
   function textElement(tag, className, text) {
     const element = document.createElement(tag);
@@ -50,32 +50,6 @@
       hour: "numeric",
       minute: "2-digit",
     }).format(date);
-  }
-
-  function renderTotals(totals) {
-    totalsGrid.replaceChildren();
-    for (const category of categories) {
-      const card = document.createElement("article");
-      card.className = "total-card";
-      card.append(textElement("h3", "", category.label));
-      const rows = Array.isArray(totals?.[category.key]) ? totals[category.key] : [];
-      if (!rows.length) {
-        card.append(textElement("p", "total-empty", "No votes yet."));
-      } else {
-        const list = document.createElement("ol");
-        rows.forEach((row, index) => {
-          const item = document.createElement("li");
-          item.append(
-            textElement("span", "total-rank", index + 1),
-            textElement("span", "total-name", row.name),
-            textElement("span", "total-votes", `${row.votes} ${Number(row.votes) === 1 ? "vote" : "votes"}`),
-          );
-          list.append(item);
-        });
-        card.append(list);
-      }
-      totalsGrid.append(card);
-    }
   }
 
   function entryValues(entry) {
@@ -113,23 +87,21 @@
     entries = Array.isArray(data.entries) ? data.entries : [];
     submissionCount.textContent = String(Number(data.submissionCount) || entries.length);
     loadedTime.textContent = `loaded ${new Intl.DateTimeFormat(undefined, { hour: "numeric", minute: "2-digit" }).format(new Date())}`;
-    renderTotals(data.totals || {});
     renderEntries();
     accessPanel.hidden = true;
     resultsPanel.hidden = false;
     document.querySelector("#results-title")?.focus?.();
   }
 
-  function lockResults() {
-    entries = [];
-    totalsGrid.replaceChildren();
-    entriesBody.replaceChildren();
-    entryFilter.value = "";
-    resultsPanel.hidden = true;
-    accessPanel.hidden = false;
-    accessStatus.textContent = "";
-    pinInput.value = "";
-    pinInput.focus();
+  async function requestEntries(pin) {
+    const response = await fetch(endpoint, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ action: "entries", pin }),
+    });
+    const result = await response.json().catch(() => ({}));
+    if (!response.ok || result.ok !== true) throw new Error(result.message || "Entries could not be loaded.");
+    return result;
   }
 
   accessForm?.addEventListener("submit", async (event) => {
@@ -142,13 +114,8 @@
     accessStatus.textContent = "";
 
     try {
-      const response = await fetch(endpoint, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ action: "entries", pin }),
-      });
-      const result = await response.json().catch(() => ({}));
-      if (!response.ok || result.ok !== true) throw new Error(result.message || "Entries could not be loaded.");
+      const result = await requestEntries(pin);
+      activePin = pin;
       pinInput.value = "";
       showResults(result);
     } catch (error) {
@@ -162,7 +129,22 @@
   });
 
   entryFilter?.addEventListener("input", () => renderEntries(entryFilter.value));
-  lockButton?.addEventListener("click", lockResults);
+
+  refreshButton?.addEventListener("click", async () => {
+    if (!activePin) return;
+    refreshButton.disabled = true;
+    refreshButton.textContent = "Refreshingâ€¦";
+    loadedTime.textContent = "refreshingâ€¦";
+    try {
+      const result = await requestEntries(activePin);
+      showResults(result);
+    } catch (error) {
+      loadedTime.textContent = error instanceof Error ? error.message : "Refresh failed.";
+    } finally {
+      refreshButton.disabled = false;
+      refreshButton.textContent = "Refresh";
+    }
+  });
 
   exportButton?.addEventListener("click", () => {
     if (!entries.length) return;

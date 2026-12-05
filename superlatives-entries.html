@@ -31,7 +31,7 @@
   <main class="entries-shell">
     <section class="entries-access-panel" id="access-panel" aria-labelledby="entries-page-title">
       <h1 id="entries-page-title">Superlatives Entries</h1>
-      <p>Enter the six-digit admin PIN to view ballots and totals.</p>
+      <p>Enter the six-digit admin PIN to view ballot entries.</p>
 
       <form class="entries-access-form" id="entries-access-form">
         <label for="admin-pin">Admin PIN</label>
@@ -44,28 +44,19 @@
     <section class="entries-results" id="entries-results" aria-labelledby="results-title" hidden>
       <header class="results-header">
         <div>
-          <p class="private-label">Private results</p>
           <h1 id="results-title">2026 Mantis Superlatives</h1>
           <p><strong id="submission-count">0</strong> submitted ballots · <span id="loaded-time"></span></p>
         </div>
         <div class="results-actions">
+          <button class="admin-button" id="refresh-entries" type="button">Refresh</button>
           <button class="admin-button" id="export-entries" type="button">Export CSV</button>
-          <button class="admin-button" id="lock-entries" type="button">Lock page</button>
         </div>
       </header>
-
-      <section class="totals-section" aria-labelledby="totals-title">
-        <div class="results-section-heading">
-          <h2 id="totals-title">Vote totals</h2>
-          <p>Capitalization and extra spaces are combined when totals are counted.</p>
-        </div>
-        <div class="totals-grid" id="totals-grid"></div>
-      </section>
 
       <section class="raw-entries-section" aria-labelledby="raw-entries-title">
         <div class="results-section-heading entries-table-heading">
           <div>
-            <h2 id="raw-entries-title">Individual entries</h2>
+            <h2 id="raw-entries-title">Entries</h2>
             <p>Newest submissions appear first.</p>
           </div>
           <label class="entry-filter-label" for="entry-filter">

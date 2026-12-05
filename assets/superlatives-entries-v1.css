@@ -15,15 +15,6 @@
   background: var(--surface);
 }
 
-.private-label {
-  margin: 0 0 7px;
-  color: var(--green-dark);
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: .12em;
-  text-transform: uppercase;
-}
-
 .entries-access-panel h1,
 .results-header h1 {
   margin: 0;
@@ -33,7 +24,7 @@
   line-height: 1.25;
 }
 
-.entries-access-panel > p:not(.private-label):not(.entries-status),
+.entries-access-panel > p:not(.entries-status),
 .results-header p,
 .results-section-heading p {
   margin: 8px 0 0;
@@ -95,7 +86,6 @@
 }
 
 .results-header,
-.totals-section,
 .raw-entries-section {
   border: 1px solid var(--border);
   border-radius: 6px;
@@ -116,7 +106,6 @@
   gap: 8px;
 }
 
-.totals-section,
 .raw-entries-section { margin-top: 14px; }
 
 .results-section-heading {
@@ -132,53 +121,6 @@
 }
 
 .results-section-heading p { font-size: 12px; }
-
-.totals-grid {
-  padding: 14px;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
-}
-
-.total-card {
-  min-width: 0;
-  border: 1px solid var(--border);
-  border-radius: 4px;
-  overflow: hidden;
-  background: #fff;
-}
-
-.total-card h3 {
-  margin: 0;
-  padding: 11px 13px;
-  border-bottom: 1px solid var(--border);
-  background: var(--header);
-  font-size: 13px;
-  font-weight: 600;
-}
-
-.total-card ol {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.total-card li {
-  min-height: 36px;
-  padding: 7px 12px;
-  display: grid;
-  grid-template-columns: 25px minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 8px;
-  border-bottom: 1px solid #eceeea;
-  font-size: 12px;
-}
-
-.total-card li:last-child { border-bottom: 0; }
-.total-rank { color: var(--muted); text-align: right; }
-.total-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.total-votes { color: var(--muted); font-variant-numeric: tabular-nums; }
-.total-empty { padding: 14px; color: var(--muted); font-size: 12px; }
 
 .entries-table-heading {
   display: flex;
@@ -256,6 +198,5 @@
 
   .results-actions { width: 100%; }
   .results-actions .admin-button { flex: 1; }
-  .totals-grid { grid-template-columns: 1fr; }
   .entry-filter-label { min-width: 0; width: 100%; }
 }
