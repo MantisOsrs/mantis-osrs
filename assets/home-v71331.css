@@ -4646,6 +4646,7 @@ body.v160-home .home-hero-v700__art {
   width: 100%;
   height: auto;
   margin: 0;
+  border-radius: 5px;
   user-select: none;
   -webkit-user-drag: none;
 }
@@ -4662,11 +4663,61 @@ body.v160-home .home-hero-v700__sr {
   border: 0;
 }
 
+body.v160-home .home-hero-v700__superlatives-link {
+  position: absolute;
+  z-index: 3;
+  right: 2.7%;
+  top: 42.5085%;
+  width: 17%;
+  aspect-ratio: 1;
+  display: block;
+  overflow: hidden;
+  padding: 0;
+  border: 1px solid rgba(184, 161, 91, .68);
+  border-radius: 2px;
+  background: rgba(1, 4, 2, .98);
+  box-shadow:
+    0 0 0 3px rgba(0, 0, 0, .76),
+    0 8px 18px rgba(0, 0, 0, .72),
+    inset 0 0 0 1px rgba(225, 205, 137, .08);
+  text-decoration: none;
+  transform: translateY(-50%);
+  transition: transform .16s ease, filter .16s ease, border-color .16s ease, box-shadow .16s ease;
+}
+
+body.v160-home .home-hero-v700__superlatives-link img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  user-select: none;
+  -webkit-user-drag: none;
+  pointer-events: none;
+}
+
+body.v160-home .home-hero-v700__superlatives-link:hover,
+body.v160-home .home-hero-v700__superlatives-link:focus-visible {
+  transform: translateY(calc(-50% - 2px));
+  filter: brightness(1.06);
+  border-color: rgba(218, 196, 125, .86);
+  box-shadow:
+    0 0 0 3px rgba(0, 0, 0, .82),
+    0 10px 20px rgba(0, 0, 0, .78),
+    inset 0 0 0 1px rgba(235, 218, 158, .12);
+}
+
+body.v160-home .home-hero-v700__superlatives-link:focus-visible {
+  outline: 1px solid rgba(232, 222, 167, .82);
+  outline-offset: 2px;
+}
+
 body.v160-home .home-hero-v700__desktop-cta {
   position: absolute;
   z-index: 3;
-  left: 79.5043%;
-  top: 82.0225%;
+  right: 2.6205%;
+  top: auto;
+  bottom: 5.31%;
   width: 17.1592%;
   height: 13.4831%;
   display: block;
@@ -4726,6 +4777,7 @@ body.v160-home .home-hero-v700__desktop-cta:focus-visible {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  body.v160-home .home-hero-v700__superlatives-link,
   body.v160-home .home-hero-v700__desktop-cta {
     transition: none;
   }
